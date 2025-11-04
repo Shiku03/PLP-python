@@ -1,11 +1,21 @@
-price = float(input("Enter the price:" ))
-discount_percent=float(input("Enter the discount percentage:" ))
-
-def calculate_discount(price, discount_percent):
-    if discount_percent>=20:
-        final_price= price-(price*(discount_percent/100))
+def calculate_discount(price,discount_percentage):
+    if discount_percentage >=20:
+        discount= discount_percentage/100 *price
+        final_price=float(price-discount)
+        print(f"Final price is : {final_price}")
     else:
-        final_price=price
-    return final_price
+        print(f"No discount applied. Final price is {price}")
 
-print(f"The price to pay is {calculate_discount(price,discount_percent)}")
+user_input_price = input("Enter the price: ")
+user_input_discount=input("Enter the discount percentage: ")
+
+price=user_input_price
+discount_percentage=user_input_discount
+
+try:
+        price = float(price)
+        discount_percentage= float(discount_percentage)
+        calculate_discount(price,discount_percentage)
+except:
+    print("Invalid input for price. Please enter a numeric value.")
+
